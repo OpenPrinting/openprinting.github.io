@@ -11,7 +11,11 @@ interface Props {
   sponsors: Sponsor[]
 }
 
-/** All current sponsors on /sponsors, one section per tier, bigger logos for higher tiers. */
+/**
+ * All current sponsors on /sponsors, one section per tier, bigger logos for
+ * higher tiers. Personal tiers (individual supporters) have no logos, so they
+ * are shown as a plain list of names.
+ */
 export default function SponsorsDirectory({ tiers, sponsors }: Props) {
   const active = useActiveSponsors(sponsors)
 
@@ -45,41 +49,56 @@ export default function SponsorsDirectory({ tiers, sponsors }: Props) {
             <h3 id={`tier-${tier.key}`} className="mb-5 text-2xl font-bold tracking-tight">
               {tier.name}
             </h3>
-            <ul className={compact ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-6 md:grid-cols-2"}>
-              {members.map((sponsor) => {
-                const logo = (
-                  <SponsorLogo
-                    sponsor={sponsor}
-                    height={tier.logoHeight}
-                    maxWidth={`min(100%, ${tier.logoHeight * 5}px)`}
-                  />
-                )
-                return (
-                  <li
-                    key={sponsor.name}
-                    className={`flex flex-col rounded-xl border border-border bg-card ${compact ? "p-4" : "p-6"} ${
-                      !compact && members.length === 1 ? "md:col-span-2" : ""
-                    }`}
-                  >
-                    <div className="flex min-h-[1px] items-center">
-                      {sponsor.url ? (
-                        <a href={sponsor.url} target="_blank" rel="noopener noreferrer">
-                          {logo}
-                        </a>
-                      ) : (
-                        logo
-                      )}
-                    </div>
-                    {sponsor.logo && !sponsor.logoHasName && (
-                      <p className="mt-3 font-semibold text-foreground">{sponsor.name}</p>
-                    )}
-                    {sponsor.about && (
-                      <SponsorAbout markdown={sponsor.about} className="mt-1 text-muted-foreground" />
+            {tier.group === "Personal" ? (
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {members.map((sponsor) => (
+                  <li key={sponsor.name} className="font-medium text-foreground">
+                    {sponsor.url ? (
+                      <a href={sponsor.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {sponsor.name}
+                      </a>
+                    ) : (
+                      sponsor.name
                     )}
                   </li>
-                )
-              })}
-            </ul>
+                ))}
+              </ul>
+            ) : (
+              <ul className={compact ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-6 md:grid-cols-2"}>
+                {members.map((sponsor) => {
+                  const logo = (
+                    <SponsorLogo
+                      sponsor={sponsor}
+                      height={tier.logoHeight}
+                    />
+                  )
+                  return (
+                    <li
+                      key={sponsor.name}
+                      className={`flex flex-col rounded-xl border border-border bg-card ${compact ? "p-4" : "p-6"} ${
+                        !compact && members.length === 1 ? "md:col-span-2" : ""
+                      }`}
+                    >
+                      <div className="flex min-h-[1px] items-center">
+                        {sponsor.url ? (
+                          <a href={sponsor.url} target="_blank" rel="noopener noreferrer">
+                            {logo}
+                          </a>
+                        ) : (
+                          logo
+                        )}
+                      </div>
+                      {sponsor.logo && !sponsor.logoHasName && (
+                        <p className="mt-3 font-semibold text-foreground">{sponsor.name}</p>
+                      )}
+                      {sponsor.about && (
+                        <SponsorAbout markdown={sponsor.about} className="mt-1 text-muted-foreground" />
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </section>
         )
       })}

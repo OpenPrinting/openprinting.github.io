@@ -1,22 +1,24 @@
 import Image from "next/image"
+import type { ReactNode } from "react"
 
 import type { Sponsor } from "@/lib/sponsors"
 import { cn, getAssetPath } from "@/lib/utils"
 
 interface Props {
   sponsor: Sponsor
-  /** Rendered logo height in pixels; width follows the image's aspect ratio. */
+  /** Edge length in pixels of the square box the logo is fitted into. */
   height: number
-  /** Cap on the rendered width, so very wide logos don't dominate. */
-  maxWidth?: number | string
   className?: string
 }
 
 /**
  * A sponsor's logo, with its dark-mode variant (another image, or the same one
  * inverted). Falls back to the sponsor's name when there is no logo.
+ *
+ * Most logos are roughly square rather than banners, so every logo gets the
+ * same square box and is scaled to fit inside it, keeping its own aspect ratio.
  */
-export default function SponsorLogo({ sponsor, height, maxWidth = "100%", className }: Props) {
+export default function SponsorLogo({ sponsor, height, className }: Props) {
   if (!sponsor.logo) {
     return (
       <span
@@ -28,42 +30,46 @@ export default function SponsorLogo({ sponsor, height, maxWidth = "100%", classN
     )
   }
 
-  // width/height 0 + CSS lets the browser keep the logo's own aspect ratio;
+  // width/height 0 + CSS lets the image fill the box with object-contain;
   // images are unoptimized in this static export anyway.
-  const style = { height, width: "auto", maxWidth }
-  const common = "object-contain"
+  const common = "h-full w-full object-contain"
+  const box = (children: ReactNode) => (
+    <span
+      className={cn("inline-flex shrink-0 items-center justify-center", className)}
+      style={{ width: height, height }}
+    >
+      {children}
+    </span>
+  )
 
   if (sponsor.logoDark) {
-    return (
+    return box(
       <>
         <Image
           src={getAssetPath(sponsor.logo)}
           alt={sponsor.name}
           width={0}
           height={0}
-          className={cn(common, "dark:hidden", className)}
-          style={style}
+          className={cn(common, "dark:hidden")}
         />
         <Image
           src={getAssetPath(sponsor.logoDark)}
           alt={sponsor.name}
           width={0}
           height={0}
-          className={cn(common, "hidden dark:block", className)}
-          style={style}
+          className={cn(common, "hidden dark:block")}
         />
-      </>
+      </>,
     )
   }
 
-  return (
+  return box(
     <Image
       src={getAssetPath(sponsor.logo)}
       alt={sponsor.name}
       width={0}
       height={0}
-      className={cn(common, sponsor.invertInDark && "dark:brightness-0 dark:invert", className)}
-      style={style}
-    />
+      className={cn(common, sponsor.invertInDark && "dark:brightness-0 dark:invert")}
+    />,
   )
 }

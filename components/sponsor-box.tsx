@@ -28,7 +28,7 @@ export default function SponsorBox({ sponsors, tiers, className }: Props) {
 
   if (!sponsor) return null
 
-  const logo = <SponsorLogo sponsor={sponsor} height={40} maxWidth={200} />
+  const logo = <SponsorLogo sponsor={sponsor} height={64} />
 
   return (
     <div className={cn("rounded-xl border border-border bg-card p-4", className)}>
@@ -56,7 +56,7 @@ export default function SponsorBox({ sponsors, tiers, className }: Props) {
       )}
 
       <Link href="/sponsors" className="mt-3 inline-block text-xs font-medium text-primary hover:underline">
-        Become a sponsor →
+        All sponsors / Become a sponsor →
       </Link>
     </div>
   )

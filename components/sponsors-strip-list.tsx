@@ -36,8 +36,7 @@ export default function SponsorsStripList({ sponsors, max }: Props) {
                 <li key={sponsor.name} className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
                   <SponsorLogo
                     sponsor={sponsor}
-                    height={32}
-                    maxWidth="min(220px, 72vw)"
+                    height={48}
                     className="opacity-90 transition-opacity group-hover:opacity-100"
                   />
                   <span className="flex flex-col items-center gap-0.5 sm:items-start">
@@ -54,7 +53,7 @@ export default function SponsorsStripList({ sponsors, max }: Props) {
           </div>
 
           <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary">
-            Become a sponsor
+            All sponsors / Become a sponsor
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>

@@ -56,7 +56,7 @@
   group: Personal
   annual: 100
   monthly: 10
-  weight: 1
+  weight: 0
   logo_height: 32
   front_page: false
   info: |
