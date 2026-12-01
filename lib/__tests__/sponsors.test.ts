@@ -77,6 +77,15 @@ describe("parseSponsors", () => {
     expect(() => parse(`- { tier: gold }`)).toThrow(/"name" is required/)
   })
 
+  it("reads the logo shape, square by default", () => {
+    const { sponsors } = parse(`
+- { name: A, tier: gold, logo: /a.png }
+- { name: B, tier: gold, logo: /b.png, logo_shape: banner }
+`)
+    expect(sponsors.map((s) => s.logoShape)).toEqual(["square", "banner"])
+    expect(() => parse(`- { name: C, tier: gold, logo_shape: round }`)).toThrow(SponsorDataError)
+  })
+
   it("treats an empty file as no sponsors", () => {
     expect(parse("").sponsors).toEqual([])
   })

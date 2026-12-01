@@ -4,6 +4,7 @@
 
 export type SponsorPeriod = "annual" | "monthly" | "one-time";
 export type SponsorCurrency = "EUR" | "USD";
+export type LogoShape = "square" | "banner";
 
 export interface Tier {
   key: string;
@@ -29,6 +30,8 @@ export interface Sponsor {
   invertInDark: boolean;
   /** The logo already shows the name, so don't print it again next to it. */
   logoHasName: boolean;
+  /** "square" logos get a square box, "banner" logos (much wider than high) a wide one. */
+  logoShape: LogoShape;
   tier: string;
   tierName: string;
   /** Index of the tier in tiers.yaml, 0 = highest. */
@@ -207,6 +210,11 @@ export function parseSponsors(raw: unknown, tiers: Tier[]): ParseResult {
     if (logoHasName !== undefined && typeof logoHasName !== "boolean") {
       fail(where, `"logo_has_name" must be true or false`);
     }
+    const logoShapeRaw = optString(entry, "logo_shape", where);
+    if (logoShapeRaw !== undefined && logoShapeRaw !== "square" && logoShapeRaw !== "banner") {
+      fail(where, `"logo_shape" must be square or banner`);
+    }
+    const logoShape: LogoShape = logoShapeRaw === "banner" ? "banner" : "square";
 
     return {
       name,
@@ -215,6 +223,7 @@ export function parseSponsors(raw: unknown, tiers: Tier[]): ParseResult {
       logoDark: invertInDark ? undefined : logoDarkRaw,
       invertInDark,
       logoHasName: logoHasName === true && optString(entry, "logo", where) !== undefined,
+      logoShape,
       tier: tier.key,
       tierName: tier.name,
       tierRank,
