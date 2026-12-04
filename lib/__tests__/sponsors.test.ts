@@ -10,6 +10,7 @@ import {
   parseTiers,
   pickWeighted,
   rankSponsors,
+  selectFrontPage,
 } from "@/lib/sponsors"
 
 const tiers = parseTiers(
@@ -28,6 +29,10 @@ describe("parseTiers", () => {
   it("applies defaults", () => {
     expect(tiers[0]).toMatchObject({ group: "Sponsors", logoHeight: 48, frontPage: true })
     expect(tiers[2].frontPage).toBe(false)
+    expect(tiers[0].frontPageAlways).toBe(false)
+    const t = parseTiers([{ key: "d", name: "D", annual: 1, monthly: 1, front_page: "always" }])
+    expect(t[0]).toMatchObject({ frontPage: true, frontPageAlways: true })
+    expect(() => parseTiers([{ key: "d", name: "D", annual: 1, monthly: 1, front_page: "yes" }])).toThrow(/front_page/)
   })
 
   it("rejects duplicate keys and missing prices", () => {
@@ -109,6 +114,28 @@ describe("rankSponsors", () => {
 - { name: Big, tier: diamond }
 `)
     expect(rankSponsors(sponsors).map((s) => s.name)).toEqual(["Big", "Monthly", "Small", "Alpha", "Zed"])
+  })
+})
+
+describe("selectFrontPage", () => {
+  it("shows every always-tier sponsor and fills the rest with lower tiers", () => {
+    const many = parse(`
+- { name: D1, tier: diamond }
+- { name: D2, tier: diamond }
+- { name: D3, tier: diamond }
+- { name: D4, tier: diamond }
+- { name: D5, tier: diamond }
+- { name: G1, tier: gold }
+`).sponsors
+    expect(selectFrontPage(many, ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "D2", "D3", "D4", "D5"])
+    const few = parse(`
+- { name: G1, tier: gold }
+- { name: G2, tier: gold }
+- { name: G3, tier: gold }
+- { name: G4, tier: gold }
+- { name: D1, tier: diamond }
+`).sponsors
+    expect(selectFrontPage(few, ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "G1", "G2", "G3"])
   })
 })
 

@@ -14,7 +14,10 @@ export interface Tier {
   monthly: number;
   weight: number;
   logoHeight: number;
+  /** Sponsors of this tier may appear in the front page strip. */
   frontPage: boolean;
+  /** All sponsors of this tier are always in the front page strip, however many there are. */
+  frontPageAlways: boolean;
   image?: string;
   info?: string;
 }
@@ -130,8 +133,8 @@ export function parseTiers(raw: unknown): Tier[] {
     if (seen.has(key)) fail(where, `duplicate tier key "${key}"`);
     seen.add(key);
     const frontPage = entry.front_page;
-    if (frontPage !== undefined && typeof frontPage !== "boolean") {
-      fail(where, `"front_page" must be true or false`);
+    if (frontPage !== undefined && typeof frontPage !== "boolean" && frontPage !== "always") {
+      fail(where, `"front_page" must be always, true or false`);
     }
     return {
       key,
@@ -141,7 +144,8 @@ export function parseTiers(raw: unknown): Tier[] {
       monthly: reqNumber(entry, "monthly", where),
       weight: optNumber(entry, "weight", where) ?? 1,
       logoHeight: optNumber(entry, "logo_height", where) ?? 48,
-      frontPage: frontPage ?? true,
+      frontPage: frontPage !== false,
+      frontPageAlways: frontPage === "always",
       image: optString(entry, "image", where),
       info: optString(entry, "info", where),
     };
@@ -269,6 +273,19 @@ export function rankSponsors(sponsors: Sponsor[]): Sponsor[] {
  * Picks one sponsor at random; each sponsor's chance is proportional to its
  * tier's weight. `random` returns a number in [0, 1).
  */
+/**
+ * The sponsors for the front page strip, ranked. Every sponsor of a tier with
+ * `front_page: always` is included, even beyond `max`. Sponsors of the other
+ * front page tiers fill the remaining places up to `max`.
+ */
+export function selectFrontPage(sponsors: Sponsor[], alwaysTiers: string[], max: number): Sponsor[] {
+  const always = new Set(alwaysTiers);
+  const ranked = rankSponsors(sponsors);
+  const guaranteed = ranked.filter((s) => always.has(s.tier));
+  const rest = ranked.filter((s) => !always.has(s.tier));
+  return rankSponsors([...guaranteed, ...rest.slice(0, Math.max(0, max - guaranteed.length))]);
+}
+
 export function pickWeighted(
   sponsors: Sponsor[],
   tiers: Pick<Tier, "key" | "weight">[],
