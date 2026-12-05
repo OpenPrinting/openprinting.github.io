@@ -270,10 +270,6 @@ export function rankSponsors(sponsors: Sponsor[]): Sponsor[] {
 }
 
 /**
- * Picks one sponsor at random; each sponsor's chance is proportional to its
- * tier's weight. `random` returns a number in [0, 1).
- */
-/**
  * The sponsors for the front page strip, ranked. Every sponsor of a tier with
  * `front_page: always` is included, even beyond `max`. Sponsors of the other
  * front page tiers fill the remaining places up to `max`.
@@ -286,6 +282,10 @@ export function selectFrontPage(sponsors: Sponsor[], alwaysTiers: string[], max:
   return rankSponsors([...guaranteed, ...rest.slice(0, Math.max(0, max - guaranteed.length))]);
 }
 
+/**
+ * Picks one sponsor at random; each sponsor's chance is proportional to its
+ * tier's weight. `random` returns a number in [0, 1).
+ */
 export function pickWeighted(
   sponsors: Sponsor[],
   tiers: Pick<Tier, "key" | "weight">[],
