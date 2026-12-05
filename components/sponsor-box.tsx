@@ -5,11 +5,11 @@ import Link from "next/link"
 
 import SponsorAbout from "@/components/sponsor-about"
 import SponsorLogo from "@/components/sponsor-logo"
-import { isActive, pickWeighted, type Sponsor, type Tier } from "@/lib/sponsors"
+import { isActive, pickWeighted, type PublicSponsor, type Tier } from "@/lib/sponsors"
 import { cn } from "@/lib/utils"
 
 interface Props {
-  sponsors: Sponsor[]
+  sponsors: PublicSponsor[]
   tiers: Pick<Tier, "key" | "weight">[]
   className?: string
 }
@@ -20,7 +20,7 @@ interface Props {
  * with each sponsor's chance proportional to its tier's weight.
  */
 export default function SponsorBox({ sponsors, tiers, className }: Props) {
-  const [sponsor, setSponsor] = useState<Sponsor>()
+  const [sponsor, setSponsor] = useState<PublicSponsor>()
 
   useEffect(() => {
     setSponsor(pickWeighted(sponsors.filter((s) => isActive(s)), tiers))
