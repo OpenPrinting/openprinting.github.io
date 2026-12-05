@@ -11,6 +11,7 @@ import {
   pickWeighted,
   rankSponsors,
   selectFrontPage,
+  toPublicSponsors,
 } from "@/lib/sponsors"
 
 const tiers = parseTiers(
@@ -127,7 +128,7 @@ describe("selectFrontPage", () => {
 - { name: D5, tier: diamond }
 - { name: G1, tier: gold }
 `).sponsors
-    expect(selectFrontPage(many, ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "D2", "D3", "D4", "D5"])
+    expect(selectFrontPage(toPublicSponsors(many), ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "D2", "D3", "D4", "D5"])
     const few = parse(`
 - { name: G1, tier: gold }
 - { name: G2, tier: gold }
@@ -135,7 +136,22 @@ describe("selectFrontPage", () => {
 - { name: G4, tier: gold }
 - { name: D1, tier: diamond }
 `).sponsors
-    expect(selectFrontPage(few, ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "G1", "G2", "G3"])
+    expect(selectFrontPage(toPublicSponsors(few), ["diamond"], 4).map((s) => s.name)).toEqual(["D1", "G1", "G2", "G3"])
+  })
+})
+
+describe("toPublicSponsors", () => {
+  it("keeps the ranking but drops amount, currency, period and since", () => {
+    const { sponsors } = parse(`
+- { name: Small, tier: gold, amount: 11000, currency: usd, since: 2026-01-01 }
+- { name: Big, tier: gold, amount: 2000, period: monthly }
+`)
+    const shown = toPublicSponsors(sponsors)
+    expect(shown.map((s) => [s.name, s.order])).toEqual([["Big", 0], ["Small", 1]])
+    for (const s of shown) {
+      for (const key of ["amount", "currency", "period", "since"]) expect(s).not.toHaveProperty(key)
+    }
+    expect(JSON.stringify(shown)).not.toMatch(/11000|2000|usd|monthly|2026-01-01/)
   })
 })
 

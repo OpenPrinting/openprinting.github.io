@@ -7,8 +7,8 @@ import {
   isActive,
   parseSponsors,
   parseTiers,
-  rankSponsors,
-  type Sponsor,
+  toPublicSponsors,
+  type PublicSponsor,
   type Tier,
 } from "@/lib/sponsors";
 
@@ -17,8 +17,11 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 export interface SponsorData {
   tiers: Tier[];
-  /** Sponsors not yet expired at build time, highest ranked first. */
-  sponsors: Sponsor[];
+  /**
+   * Sponsors not yet expired at build time, highest ranked first, without
+   * the amounts (see PublicSponsor).
+   */
+  sponsors: PublicSponsor[];
 }
 
 function readYaml(file: string): unknown {
@@ -47,7 +50,7 @@ export function getSponsorData(): SponsorData {
     checkAsset(sponsor.logoDark, `sponsors.yaml "${sponsor.name}"`);
   }
 
-  const data = { tiers, sponsors: rankSponsors(sponsors.filter((s) => isActive(s))) };
+  const data = { tiers, sponsors: toPublicSponsors(sponsors.filter((s) => isActive(s))) };
   // Re-read on every request in `yarn dev` so edits to the YAML show up.
   if (process.env.NODE_ENV === "production") cache = data;
   return data;

@@ -3,12 +3,12 @@
 import SponsorAbout from "@/components/sponsor-about"
 import SponsorLogo from "@/components/sponsor-logo"
 import { useActiveSponsors } from "@/components/use-active-sponsors"
-import type { Sponsor, Tier } from "@/lib/sponsors"
+import type { PublicSponsor, Tier } from "@/lib/sponsors"
 
 interface Props {
   tiers: Tier[]
   /** Ranked, highest first. */
-  sponsors: Sponsor[]
+  sponsors: PublicSponsor[]
 }
 
 /**

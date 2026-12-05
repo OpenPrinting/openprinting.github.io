@@ -5,11 +5,11 @@ import { ArrowRight } from "lucide-react"
 
 import SponsorLogo from "@/components/sponsor-logo"
 import { useActiveSponsors } from "@/components/use-active-sponsors"
-import { selectFrontPage, type Sponsor } from "@/lib/sponsors"
+import { selectFrontPage, type PublicSponsor } from "@/lib/sponsors"
 
 interface Props {
   /** Ranked, highest first. */
-  sponsors: Sponsor[]
+  sponsors: PublicSponsor[]
   /** Tiers whose sponsors are always all shown. */
   alwaysTiers: string[]
   /** Places for the other tiers, counting the always-shown sponsors. */

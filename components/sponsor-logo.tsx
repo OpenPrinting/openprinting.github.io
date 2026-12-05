@@ -1,11 +1,11 @@
 import Image from "next/image"
 import type { ReactNode } from "react"
 
-import type { Sponsor } from "@/lib/sponsors"
+import type { PublicSponsor } from "@/lib/sponsors"
 import { cn, getAssetPath } from "@/lib/utils"
 
 interface Props {
-  sponsor: Sponsor
+  sponsor: PublicSponsor
   /** Height in pixels of the box the logo is fitted into. */
   height: number
   className?: string
