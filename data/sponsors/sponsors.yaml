@@ -11,6 +11,9 @@
 #              logo inverted (works for single-color dark logos).
 #   logo_has_name  true if the logo already spells out the name (a wordmark), so
 #              the name is not printed again next to it.
+#   logo_shape square (default) or banner. Square logos are fitted into a square box;
+#              banner logos (much wider than high, like a wordmark) get a box three
+#              times as wide, so they stay readable.
 #   tier       Key from tiers.yaml. If left out, the tier is derived from amount/period.
 #   amount     What the sponsor actually pays. Optional. Used for ranking within a
 #              tier and to derive the tier; the build warns if it is below the tier minimum.
@@ -28,7 +31,8 @@
   logo: /sponsors/sovereign-tech-agency.png
   logo_dark: invert
   logo_has_name: true
-  tier: platinum
+  logo_shape: banner
+  tier: diamond
   about: |
     The [Sovereign Tech Agency](https://www.sovereign.tech/) invests in the open-source
     infrastructure the world depends on. Its support helps fund ongoing OpenPrinting

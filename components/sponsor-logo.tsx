@@ -6,7 +6,7 @@ import { cn, getAssetPath } from "@/lib/utils"
 
 interface Props {
   sponsor: Sponsor
-  /** Edge length in pixels of the square box the logo is fitted into. */
+  /** Height in pixels of the box the logo is fitted into. */
   height: number
   className?: string
 }
@@ -15,9 +15,13 @@ interface Props {
  * A sponsor's logo, with its dark-mode variant (another image, or the same one
  * inverted). Falls back to the sponsor's name when there is no logo.
  *
- * Most logos are roughly square rather than banners, so every logo gets the
- * same square box and is scaled to fit inside it, keeping its own aspect ratio.
+ * Most logos are roughly square, so a logo gets a square box by default and is
+ * scaled to fit inside it, keeping its own aspect ratio. Banner-style logos
+ * (`logo_shape: banner`, much wider than high) get a box BANNER_RATIO times as
+ * wide, so they are not shrunk to a thin line.
  */
+export const BANNER_RATIO = 3
+
 export default function SponsorLogo({ sponsor, height, className }: Props) {
   if (!sponsor.logo) {
     return (
@@ -36,7 +40,7 @@ export default function SponsorLogo({ sponsor, height, className }: Props) {
   const box = (children: ReactNode) => (
     <span
       className={cn("inline-flex shrink-0 items-center justify-center", className)}
-      style={{ width: height, height }}
+      style={{ width: sponsor.logoShape === "banner" ? height * BANNER_RATIO : height, height }}
     >
       {children}
     </span>

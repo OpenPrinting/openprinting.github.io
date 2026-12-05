@@ -5,16 +5,19 @@ import { ArrowRight } from "lucide-react"
 
 import SponsorLogo from "@/components/sponsor-logo"
 import { useActiveSponsors } from "@/components/use-active-sponsors"
-import type { Sponsor } from "@/lib/sponsors"
+import { selectFrontPage, type Sponsor } from "@/lib/sponsors"
 
 interface Props {
   /** Ranked, highest first. */
   sponsors: Sponsor[]
+  /** Tiers whose sponsors are always all shown. */
+  alwaysTiers: string[]
+  /** Places for the other tiers, counting the always-shown sponsors. */
   max: number
 }
 
-export default function SponsorsStripList({ sponsors, max }: Props) {
-  const shown = useActiveSponsors(sponsors).slice(0, max)
+export default function SponsorsStripList({ sponsors, alwaysTiers, max }: Props) {
+  const shown = selectFrontPage(useActiveSponsors(sponsors), alwaysTiers, max)
 
   if (shown.length === 0) return null
 

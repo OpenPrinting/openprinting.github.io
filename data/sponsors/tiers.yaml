@@ -11,7 +11,10 @@
 #                sponsor box on blog posts. A Diamond sponsor with weight 16 is shown
 #                16 times as often as a Supporter with weight 1. 0 = never picked.
 #   logo_height  Logo height in pixels on /sponsors. Higher tiers get bigger logos.
-#   front_page   Whether sponsors of this tier may appear in the strip on the front page.
+#   front_page   Whether sponsors of this tier appear in the strip on the front page:
+#                always = every sponsor of the tier is shown, however many there are;
+#                true   = shown only if places are left after the "always" tiers;
+#                false  = never shown there.
 #   image        Optional icon/illustration for the tier, a path under public/.
 #   info         Optional Markdown text describing the tier.
 
@@ -22,7 +25,7 @@
   monthly: 10000
   weight: 16
   logo_height: 112
-  front_page: true
+  front_page: always
 
 - key: platinum
   name: Platinum
@@ -31,7 +34,7 @@
   monthly: 5000
   weight: 8
   logo_height: 88
-  front_page: true
+  front_page: always
 
 - key: gold
   name: Gold
