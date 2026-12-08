@@ -270,27 +270,49 @@ export function rankSponsors(sponsors: Sponsor[]): Sponsor[] {
 }
 
 /**
+ * What the pages get about a sponsor: only what is shown on the site. The
+ * amount, currency, period and start date stay in the build and never reach
+ * the browser. `order` is the sponsor's place in the ranking (0 = first), so
+ * the client can keep the ranking without knowing the amounts.
+ */
+export type PublicSponsor = Omit<Sponsor, "amount" | "currency" | "period" | "since"> & {
+  order: number;
+};
+
+/** Ranks the sponsors and drops the fields that must not be published. */
+export function toPublicSponsors(sponsors: Sponsor[]): PublicSponsor[] {
+  return rankSponsors(sponsors).map(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    ({ amount, currency, period, since, ...shown }, order) => ({ ...shown, order }),
+  );
+}
+
+function byOrder(a: PublicSponsor, b: PublicSponsor): number {
+  return a.order - b.order;
+}
+
+/**
  * The sponsors for the front page strip, ranked. Every sponsor of a tier with
  * `front_page: always` is included, even beyond `max`. Sponsors of the other
  * front page tiers fill the remaining places up to `max`.
  */
-export function selectFrontPage(sponsors: Sponsor[], alwaysTiers: string[], max: number): Sponsor[] {
+export function selectFrontPage(sponsors: PublicSponsor[], alwaysTiers: string[], max: number): PublicSponsor[] {
   const always = new Set(alwaysTiers);
-  const ranked = rankSponsors(sponsors);
+  const ranked = [...sponsors].sort(byOrder);
   const guaranteed = ranked.filter((s) => always.has(s.tier));
   const rest = ranked.filter((s) => !always.has(s.tier));
-  return rankSponsors([...guaranteed, ...rest.slice(0, Math.max(0, max - guaranteed.length))]);
+  return [...guaranteed, ...rest.slice(0, Math.max(0, max - guaranteed.length))].sort(byOrder);
 }
 
 /**
  * Picks one sponsor at random; each sponsor's chance is proportional to its
  * tier's weight. `random` returns a number in [0, 1).
  */
-export function pickWeighted(
-  sponsors: Sponsor[],
+export function pickWeighted<S extends Pick<Sponsor, "tier">>(
+  sponsors: S[],
   tiers: Pick<Tier, "key" | "weight">[],
   random: () => number = Math.random,
-): Sponsor | undefined {
+): S | undefined {
   const weightOf = new Map(tiers.map((t) => [t.key, t.weight]));
   const weighted = sponsors
     .map((s) => ({ s, w: weightOf.get(s.tier) ?? 0 }))
