@@ -9,7 +9,7 @@ date: '2026-12-08'
 CUPS 2.4.21 provides security fixes with assigned CVE ids:
 
 Assigned CVE ids:
-- CVE-2026-118978, CVE-2026-107885, CVE-2026-107885
+- CVE-2026-118978, CVE-2026-107885, CVE-2026-107655
 
 and many security advisories and bug fix - more details in CHANGES.md.
 
