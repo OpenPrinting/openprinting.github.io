@@ -37,3 +37,18 @@
     The [Sovereign Tech Agency](https://www.sovereign.tech/) invests in the open-source
     infrastructure the world depends on. Its support helps fund ongoing OpenPrinting
     development and maintenance.
+- name: Zorin OS
+  url: https://zorin.com/
+  logo: /sponsors/zorin-os.png
+  logo_dark: invert
+  logo_has_name: false
+  logo_shape: square
+  #tier: silver
+  amount: 1000
+  currency: EUR
+  period: one-time
+  since: 2026-12-17
+  about: |
+    The alternative to Windows and macOS designed to make your
+    computer faster, more powerful, secure, and privacy-respecting.
+    All while staying familiar and simple to use.
