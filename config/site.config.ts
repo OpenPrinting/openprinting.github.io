@@ -103,7 +103,7 @@ export const siteConfig: SiteConfig = {
   destinations: {
     github: "https://github.com/OpenPrinting",
     support: supportUrl,
-    cups: "https://openprinting.github.io/cups/",
+    cups: "https://openprinting.org/cups/",
     drivers: "https://openprinting.org/drivers",
     legacyPrinters: "https://openprinting.org/printers",
     monthlyCallMinutes: "http://ftp.pwg.org/pub/pwg/liaison/openprinting/minutes/",
@@ -158,7 +158,7 @@ export const siteConfig: SiteConfig = {
       {
         title: "Resources",
         links: [
-          { name: "CUPS", href: "https://openprinting.github.io/cups/" },
+          { name: "CUPS", href: "https://openprinting.org/cups/" },
           { name: "Printer Database", href: "/printers" },
           { name: "Printer Working Group", href: "https://www.pwg.org/ipp/" },
         ],
