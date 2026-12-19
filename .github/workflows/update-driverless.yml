@@ -1,0 +1,56 @@
+name: Update driverless printer list
+
+on:
+  schedule:
+    # Monthly, 1st of the month at 06:00 UTC
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# A manual run must not overlap a scheduled one mid-PR.
+concurrency:
+  group: "update-driverless"
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # The upstream fetches use curl without a timeout; don't hang for 6 hours.
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The script must run from driverless/: it reads ./convert-airprint.py and
+      # ./add-ippeve-only.py and writes ../public/assets/json/driverless.json.
+      - name: Update printer list
+        working-directory: driverless
+        run: ./update-printer-list.sh
+
+      # Guard against an empty or partial list slipping through (#223). The
+      # script has no `set -e`, and Apple answers an unknown category with
+      # HTTP 200 and an empty list, so a failed upstream fetch can still exit
+      # 0 with thousands of printers missing. Fail the run before any PR is
+      # opened, and write a summary of the changes for the PR body.
+      - name: Validate updated list
+        run: |
+          git show HEAD:public/assets/json/driverless.json > "$RUNNER_TEMP/driverless-old.json" || true
+          python3 driverless/check-printer-list.py \
+            "$RUNNER_TEMP/driverless-old.json" \
+            public/assets/json/driverless.json \
+            "$RUNNER_TEMP/driverless-summary.md"
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: public/assets/json/driverless.json
+          branch: update-driverless-list
+          delete-branch: true
+          commit-message: "Update driverless printer list"
+          title: "Update driverless printer list"
+          body-path: ${{ runner.temp }}/driverless-summary.md
