@@ -31,7 +31,10 @@ def fail(message):
     sys.exit(1)
 
 
-def load(path):
+def load(path, strict):
+    # strict: reject the whole file on a bad entry (the new list).
+    # Otherwise skip bad entries, so one odd entry in the committed list
+    # doesn't switch off the removal check.
     with open(path, "r") as file:
         data = json.load(file)
 
@@ -41,10 +44,12 @@ def load(path):
     printers = []
     for p in data:
         if not isinstance(p, dict) or not isinstance(p.get("model"), str) or not p["model"]:
-            raise ValueError(f"malformed entry {p!r}")
+            if strict:
+                raise ValueError(f"malformed entry {p!r}")
+            continue
         if p["model"] == "_dummy_":
             continue
-        if p.get("airprt") not in ("0", "1") or p.get("ippeve") not in ("0", "1"):
+        if strict and (p.get("airprt") not in ("0", "1") or p.get("ippeve") not in ("0", "1")):
             raise ValueError(f"bad airprt/ippeve flags in {p!r}")
         printers.append(p)
 
@@ -62,8 +67,12 @@ def section(title, models):
     return lines
 
 
+if len(sys.argv) not in (3, 4):
+    print("Usage: python3 check-printer-list.py OLD.json NEW.json [SUMMARY.md]")
+    sys.exit(2)
+
 try:
-    new = load(sys.argv[2])
+    new = load(sys.argv[2], True)
 except Exception as e:
     fail(f"new driverless.json is not usable ({e}). Aborting.")
 
@@ -71,7 +80,7 @@ if len(new) < MIN_PRINTERS:
     fail(f"new driverless.json has only {len(new)} printers; expected thousands. Aborting.")
 
 try:
-    old = load(sys.argv[1])
+    old = load(sys.argv[1], False)
 except Exception as e:
     # The committed list is broken (as in #223): accept any plausible new one.
     print(f"::warning::committed driverless.json is not usable ({e}); skipping the removal check.")
