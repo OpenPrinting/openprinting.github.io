@@ -1,13 +1,13 @@
 # Contributing to the OpenPrinting website
 
-This repository is the source of [openprinting.github.io](https://openprinting.github.io). It is a Next.js site that is exported as static files and hosted on GitHub Pages. Most of the content is plain Markdown, so you can fix a page or write a news post without touching any code.
+This repository is the source of [openprinting.org](https://openprinting.org). It is a Next.js site that is exported as static files and hosted on GitHub Pages. Most of the content is plain Markdown, so you can fix a page or write a news post without touching any code.
 
 Two things this repository is not for:
 
 - Printing problems. Please ask in [OpenPrinting's Q&A forum](https://github.com/OpenPrinting/cups/discussions/categories/q-a) instead.
 - Bugs in CUPS, cups-filters or other OpenPrinting software. Report those in the project's own repository.
 
-For all the other ways to help OpenPrinting, see the [Contribute](https://openprinting.github.io/contribute) page.
+For all the other ways to help OpenPrinting, see the [Contribute](https://openprinting.org/contribute) page.
 
 ## Where things live
 
@@ -132,4 +132,4 @@ If your pull request hasn't had any review after a week, feel free to ask in the
 - Use sentence case for headings: "Report bugs", not "Report Bugs".
 - Run a spellchecker before you submit.
 
-Everyone taking part is expected to follow our [Code of Conduct](https://openprinting.github.io/codeofconduct).
+Everyone taking part is expected to follow our [Code of Conduct](https://openprinting.org/codeofconduct).
