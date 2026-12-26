@@ -83,6 +83,8 @@ All of OpenPrinting's code is on [GitHub](https://github.com/OpenPrinting). Most
 - [ipp-usb](https://github.com/OpenPrinting/ipp-usb), which lets USB printers work without a driver
 - [fuzzing](https://github.com/OpenPrinting/fuzzing), automated tests that feed random input to our code to find crashes and security bugs
 
+For a broader overview—including contributor-maintained repositories and external upstream integrations—browse the [Ecosystem & Contributor Directory](/ecosystem).
+
 How a first contribution usually goes:
 
 1. Read the project's README and its CONTRIBUTING.md if it has one.

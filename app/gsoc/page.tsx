@@ -24,7 +24,15 @@ export default async function GsocIndexPage() {
           <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
             OpenPrinting participates in GSoC under The Linux Foundation,
             mentoring contributors on printing infrastructure, desktop
-            integration, and open-source development.
+            integration, and open source development. Explore how GSoC work
+            fits into the wider{" "}
+            <Link
+              href="/ecosystem"
+              className="text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+            >
+              Ecosystem &amp; Contributor Directory
+            </Link>
+            .
           </p>
         </div>
       </section>
