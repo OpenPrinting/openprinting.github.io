@@ -87,6 +87,14 @@ export default function HeroSection() {
             >
               <Link href="/printers" prefetch={false}>Find a Printer</Link>
             </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-black/[0.2] dark:border-white/[0.12] text-neutral-700 dark:text-neutral-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.04] hover:text-black dark:hover:text-white font-medium h-11 px-8 rounded-full text-sm bg-transparent transition-all duration-200"
+            >
+              <Link href="/ecosystem" prefetch={false}>Explore Ecosystem</Link>
+            </Button>
           </motion.div>
         </div>
       </div>

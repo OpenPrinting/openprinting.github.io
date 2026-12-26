@@ -60,6 +60,34 @@ export default async function ProjectsPage() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+          New to OpenPrinting? Explore the{" "}
+          <Link
+            href="/ecosystem"
+            prefetch={false}
+            className="text-[#03A9F4] underline hover:text-[#4dd0e1]"
+          >
+            Ecosystem &amp; Contributor Directory
+          </Link>{" "}
+          for an at-a-glance guide, or see{" "}
+          <Link
+            href="/contribute"
+            prefetch={false}
+            className="text-[#03A9F4] underline hover:text-[#4dd0e1]"
+          >
+            how to contribute
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/gsoc"
+            prefetch={false}
+            className="text-[#03A9F4] underline hover:text-[#4dd0e1]"
+          >
+            Google Summer of Code
+          </Link>{" "}
+          editions.
+        </div>
       </div>
     </main>
   )
