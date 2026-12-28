@@ -28,6 +28,18 @@ describe("tokenize", () => {
     expect(tokenize("find a colour laser printer")).toEqual(["find", "a", "colour", "laser", "printer"])
   })
 
+  it("splits a resolution written without a space", () => {
+    expect(tokenize("600dpi laser printers")).toEqual(["600", "dpi", "laser", "printers"])
+    expect(tokenize("at least 1200DPI")).toEqual(["at", "least", "1200", "dpi"])
+  })
+
+  it("reads a thousands separator in a resolution as part of the number", () => {
+    expect(tokenize("at least 1,200 dpi")).toEqual(["at", "least", "1200", "dpi"])
+    expect(tokenize("1,200dpi")).toEqual(["1200", "dpi"])
+    // Only in front of "dpi": elsewhere a comma separates two numbers.
+    expect(tokenize("hp 420,430")).toEqual(["hp", "420", "430"])
+  })
+
   it("returns an empty array for empty or punctuation-only input", () => {
     expect(tokenize("")).toEqual([])
     expect(tokenize("?!.")).toEqual([])
