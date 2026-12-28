@@ -83,7 +83,31 @@ async function buildIndex() {
     };
   });
 
-  const documents: SearchDocument[] = [...postDocuments, ...contentDocuments];
+  const ecosystemDocument: SearchDocument = {
+    id: "page:ecosystem",
+    source: "static",
+    type: "page",
+    title: "OpenPrinting Ecosystem & Contributor Directory",
+    url: "/ecosystem",
+    headings: [
+      "Why this directory exists",
+      "Key Maintainers & Mentors",
+      "GSoC Projects by Year",
+      "Project & Contributor Directory",
+      "Frequently Asked Questions",
+    ],
+    tags: [],
+    snippet:
+      "Find maintainers, mentors, admins, GSoC projects, and OpenPrinting repositories to start contributing.",
+    content:
+      "want to contribute how to start newbie guide newcomer guide how to contribute contributor directory openprinting at a glance find maintainers mentors admin openprinting ecosystem gsoc projects official contributor-owned external upstream cups pappl cpdb",
+  };
+
+  const documents: SearchDocument[] = [
+    ...postDocuments,
+    ...contentDocuments,
+    ecosystemDocument,
+  ];
 
   const index: StaticSearchIndex = {
     version: "1.0",
