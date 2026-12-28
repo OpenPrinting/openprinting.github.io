@@ -164,6 +164,8 @@ export const CORPUS: CorpusCase[] = [
   // --- capability search: resolution ----------------------------------------
   { q: "600 dpi laser printers", intent: "CAPABILITY_SEARCH", check: all(hasFilter("minDpi", 600), hasFilter("type", "laser")) },
   { q: "printers with at least 1200 dpi", intent: "CAPABILITY_SEARCH", check: hasFilter("minDpi", 1200) },
+  { q: "600dpi laser printers", intent: "CAPABILITY_SEARCH", check: all(hasFilter("minDpi", 600), hasFilter("type", "laser")) },
+  { q: "printers with at least 1,200 dpi", intent: "CAPABILITY_SEARCH", check: hasFilter("minDpi", 1200) },
   { q: "high resolution printer", intent: "CAPABILITY_SEARCH", check: hasFilter("minDpi", 1200) },
   { q: "high res inkjet", intent: "CAPABILITY_SEARCH", check: all(hasFilter("minDpi", 1200), hasFilter("type", "inkjet")) },
 
