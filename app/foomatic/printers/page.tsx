@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { withBasePath } from "@/lib/foomatic/base-path"
 import type { PrinterSummary } from "@/lib/foomatic/types"
-import { calculateAccurateStatus } from "@/lib/foomatic/utils"
+import { calculateAccurateStatus, matchesPrinterQuery } from "@/lib/foomatic/utils"
 
 const ITEMS_PER_PAGE_OPTIONS = [20, 50, 100, 200, -1] as const
 
@@ -234,13 +234,7 @@ export default function HomePage() {
     }
 
     if (searchQuery) {
-      const queryLower = searchQuery.toLowerCase()
-      result = result.filter(
-        (printer) =>
-          (printer.model && String(printer.model).toLowerCase().includes(queryLower)) ||
-          (printer.manufacturer &&
-            String(printer.manufacturer).toLowerCase().includes(queryLower))
-      )
+      result = result.filter((printer) => matchesPrinterQuery(printer, searchQuery))
     }
 
     if (selectedDriverType !== "all") {

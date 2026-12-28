@@ -59,3 +59,16 @@ export function calculateAccurateStatus(
       return "Unknown"
   }
 }
+
+// Every word of the query has to appear in the manufacturer or the model, so
+// a full name like "HP LaserJet 1020" matches although the two are stored in
+// separate fields. An empty query matches every printer.
+export function matchesPrinterQuery(
+  printer: Pick<PrinterSummary, "manufacturer" | "model">,
+  query: string
+): boolean {
+  const name = `${printer.manufacturer ?? ""} ${printer.model ?? ""}`.toLowerCase()
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+
+  return words.every((word) => name.includes(word))
+}
