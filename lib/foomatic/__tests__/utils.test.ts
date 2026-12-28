@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { calculateAccurateStatus } from "../utils"
+import { calculateAccurateStatus, matchesPrinterQuery } from "../utils"
 import type { Printer, PrinterSummary } from "../types"
 
 describe("calculateAccurateStatus", () => {
@@ -109,5 +109,34 @@ describe("calculateAccurateStatus", () => {
     const summary = { functionality: "?", driverCount: 1, status: "Unknown" } as PrinterSummary
 
     expect(calculateAccurateStatus(summary)).toBe("Unknown")
+  })
+})
+
+describe("matchesPrinterQuery", () => {
+  const printer = { manufacturer: "HP", model: "LaserJet 1020" }
+
+  it("matches the manufacturer or the model alone", () => {
+    expect(matchesPrinterQuery(printer, "hp")).toBe(true)
+    expect(matchesPrinterQuery(printer, "LaserJet 1020")).toBe(true)
+  })
+
+  it("matches the manufacturer and model typed together", () => {
+    expect(matchesPrinterQuery(printer, "HP LaserJet 1020")).toBe(true)
+    expect(matchesPrinterQuery(printer, "hp 1020")).toBe(true)
+  })
+
+  it("ignores extra spaces", () => {
+    expect(matchesPrinterQuery(printer, "HP ")).toBe(true)
+    expect(matchesPrinterQuery(printer, "  hp   laserjet ")).toBe(true)
+  })
+
+  it("does not match when one of the words is missing", () => {
+    expect(matchesPrinterQuery(printer, "Epson LaserJet 1020")).toBe(false)
+    expect(matchesPrinterQuery(printer, "HP LaserJet 1022")).toBe(false)
+  })
+
+  it("matches every printer when the query is empty", () => {
+    expect(matchesPrinterQuery(printer, "")).toBe(true)
+    expect(matchesPrinterQuery(printer, "   ")).toBe(true)
   })
 })

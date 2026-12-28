@@ -22,6 +22,7 @@ import { withBasePath } from "@/lib/foomatic/base-path"
 import { driverHref, printerHref } from "@/lib/foomatic/routes"
 import { sanitizeFoomaticHtml } from "@/lib/foomatic/sanitize"
 import type { DriverRecord } from "@/lib/foomatic/types"
+import { matchesPrinterQuery } from "@/lib/foomatic/utils"
 
 interface DriverPageClientProps {
   driverId: string
@@ -104,13 +105,7 @@ export default function DriverPageClient({ driverId }: DriverPageClientProps) {
 
   const filteredPrinters = useMemo(() => {
     if (!driver) return []
-    const query = filter.trim().toLowerCase()
-    if (!query) return driver.printers
-    return driver.printers.filter(
-      (printer) =>
-        printer.manufacturer.toLowerCase().includes(query) ||
-        printer.model.toLowerCase().includes(query)
-    )
+    return driver.printers.filter((printer) => matchesPrinterQuery(printer, filter))
   }, [driver, filter])
 
   if (loading) {
