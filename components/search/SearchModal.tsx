@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Search as SearchIcon } from "lucide-react";
 import {
   searchFoomaticRuntime,
@@ -58,6 +59,17 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       clearTimeout(handler);
     };
   }, [query]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setQuery("");
+      setDebouncedQuery("");
+      setSiteResults([]);
+      setFoomaticResults([]);
+      setFoomaticError(null);
+      setSelectedIndex(0);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -170,34 +182,42 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [flatResults, isOpen, onClose, selectedIndex]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   const showResultsPane =
     loading ||
     (query.trim().length > 0 &&
       (flatResults.length > 0 || !!foomaticError || !loading));
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[15vh]">
-      <div className="absolute inset-0 bg-black/20" onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
-      <div className="relative flex w-full max-w-[42rem] flex-col overflow-hidden rounded-[24px] bg-[#1e1e1e]/80 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_rgba(0,0,0,0.5)] backdrop-blur-[60px]">
+      <div className="relative flex w-full max-w-[42rem] flex-col overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_30px_60px_rgba(0,0,0,0.25)] dark:border-white/15 dark:bg-neutral-950 dark:shadow-[0_30px_60px_rgba(0,0,0,0.65)]">
         <div className="relative flex items-center gap-3 px-4 py-3">
-          <SearchIcon size={24} className="ml-2 text-white/60" />
+          <SearchIcon size={20} className="ml-2 text-muted-foreground dark:text-white/60" />
           <input
             autoFocus
             type="text"
             placeholder="OpenPrinting Search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="w-full bg-transparent pr-20 text-lg tracking-tight text-white caret-blue-500 outline-none selection:bg-blue-500/50 selection:text-white placeholder:text-white/30 sm:text-[26px]"
+            className="w-full bg-transparent pr-20 text-base tracking-tight text-foreground caret-blue-500 outline-none selection:bg-blue-500/30 placeholder:text-muted-foreground/60 dark:text-white dark:selection:bg-blue-500/50 dark:selection:text-white dark:placeholder:text-white/30 sm:text-xl"
             spellCheck={false}
           />
-          <div className="absolute right-4 flex items-center gap-1.5 text-xs font-medium text-white/40">
-            <kbd className="rounded-md border border-white/10 bg-white/10 px-1.5 py-0.5">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="absolute right-4 flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground dark:text-white/40 dark:hover:text-white"
+          >
+            <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 dark:border-white/10 dark:bg-white/10">
               ESC
             </kbd>
-          </div>
+          </button>
         </div>
 
         <div className="px-4 pb-3">
@@ -213,15 +233,20 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   size="sm"
                   onClick={() => setScope(option.key)}
                   className={cn(
-                    "h-8 rounded-full border px-3 text-xs transition-colors",
+                    "h-7 rounded-full border px-2.5 text-[11px] transition-colors",
                     active
-                      ? "border-blue-400/60 bg-blue-500 text-white hover:bg-blue-500"
-                      : "border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white",
+                      ? "border-blue-500 bg-blue-500 text-white hover:bg-blue-500"
+                      : "border-border bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                   aria-pressed={active}
                 >
                   <span>{option.label}</span>
-                  <span className="rounded bg-black/20 px-1.5 py-0.5 text-[10px] text-white/75">
+                  <span className={cn(
+                    "rounded px-1.5 py-0.5 text-[10px]",
+                    active
+                      ? "bg-black/20 text-white/90"
+                      : "bg-background text-muted-foreground dark:bg-black/20 dark:text-white/75",
+                  )}>
                     {option.shortcut}
                   </span>
                 </Button>
@@ -235,22 +260,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           </p>
         </div>
 
-        {showResultsPane && <div className="h-px w-full bg-white/10" />}
+        {showResultsPane && (
+          <div className="h-px w-full bg-border dark:bg-white/10" />
+        )}
 
         {showResultsPane && (
           <div className="relative flex max-h-[60vh] flex-col gap-1 overflow-x-hidden overflow-y-auto p-2">
             {loading && (
-              <div className="px-4 py-3 text-sm text-white/50">Searching...</div>
+              <div className="px-4 py-3 text-sm text-muted-foreground dark:text-white/50">
+                Searching...
+              </div>
             )}
 
             {!loading && foomaticError && scope === "foomatic" && (
-              <div className="mx-2 rounded-xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-sm text-amber-100/90">
+              <div className="mx-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-100/90">
                 {foomaticError}
               </div>
             )}
 
             {!loading && query && flatResults.length === 0 && (
-              <div className="px-4 py-8 text-center text-sm text-white/50">
+              <div className="px-4 py-8 text-center text-sm text-muted-foreground dark:text-white/50">
                 No results found for &quot;{query}&quot; in{" "}
                 {scope === "site" ? "OpenPrinting" : "the Foomatic Lookup Site"}.
               </div>
@@ -258,7 +287,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
             {sections.map((section) => (
               <div key={section.key} className="space-y-1">
-                <div className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                <div className="px-3 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70 dark:text-white/35">
                   {section.label}
                 </div>
 
@@ -305,7 +334,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           className={`truncate text-[15px] font-medium ${
                             isSelected
                               ? "text-white"
-                              : "text-white/90 group-hover:text-white"
+                              : "text-foreground group-hover:text-white dark:text-white/90"
                           }`}
                         >
                           {result.title}
@@ -314,7 +343,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           className={`truncate text-[13px] ${
                             isSelected
                               ? "text-white/80"
-                              : "text-white/50 group-hover:text-white/70"
+                              : "text-muted-foreground group-hover:text-white/80 dark:text-white/50"
                           }`}
                         >
                           {result.snippet || result.url}
@@ -337,6 +366,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
