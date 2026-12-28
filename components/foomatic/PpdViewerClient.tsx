@@ -12,16 +12,17 @@ import {
 } from "@/components/foomatic/shared"
 import { Button } from "@/components/ui/button"
 import { withBasePath } from "@/lib/foomatic/base-path"
-import { ppdFilePath } from "@/lib/foomatic/routes"
-
-// Restrict to known PPD output dirs and reject ".." to prevent path traversal.
-function isValidPpdPath(path: string | null) {
-  return Boolean(path && (path.startsWith("/ppd/") || path.startsWith("/ppds/")) && !path.includes(".."))
-}
+import { isSafePathSegment, isValidPpdPath } from "@/lib/foomatic/path-safety"
+import { normalizeDriverId, normalizePrinterId, ppdFilePath } from "@/lib/foomatic/routes"
 
 function resolvePpdPath(driver: string | null, printer: string | null, rawPath: string | null) {
   if (driver && printer) {
-    return ppdFilePath(printer, driver)
+    const normalizedDriver = normalizeDriverId(driver)
+    const normalizedPrinter = normalizePrinterId(printer)
+    if (!isSafePathSegment(normalizedDriver) || !isSafePathSegment(normalizedPrinter)) {
+      return null
+    }
+    return ppdFilePath(encodeURIComponent(normalizedPrinter), encodeURIComponent(normalizedDriver))
   }
   return rawPath
 }
