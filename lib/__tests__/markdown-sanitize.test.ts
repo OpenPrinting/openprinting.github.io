@@ -74,6 +74,8 @@ describe("Markdown sanitization", () => {
         "",
         '<h4 id="filtercallback" style="font-weight:bold">Define filter callback function</h4>',
         "",
+        '<abbr title="Internet Printing Protocol" onclick="alert(1)">IPP</abbr>',
+        "",
         '<img src="/authors/rudra-singh.jpg" alt="Rudra Pratap Singh" width="56" height="56" style="border-radius:9999px" />',
         "",
         "```bash",
@@ -84,6 +86,8 @@ describe("Markdown sanitization", () => {
 
     expect(html).toContain('id="heading"')
     expect(html).toContain('id="filtercallback"')
+    expect(html).toContain('<abbr title="Internet Printing Protocol">IPP</abbr>')
+    expect(html).not.toContain("onclick")
     expect(html).toContain('src="/authors/rudra-singh.jpg"')
     expect(html).toContain('alt="Rudra Pratap Singh"')
     expect(html).toContain("language-bash")
