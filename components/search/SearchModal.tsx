@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Search as SearchIcon } from "lucide-react";
+import { Search as SearchIcon, X } from "lucide-react";
 import {
   searchFoomaticRuntime,
   searchRuntime,
@@ -49,6 +49,21 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scope, setScope] = useState<SearchScope>("site");
   const [foomaticError, setFoomaticError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const resetSearch = useCallback(() => {
+    setQuery("");
+    setDebouncedQuery("");
+    setSiteResults([]);
+    setFoomaticResults([]);
+    setFoomaticError(null);
+    setSelectedIndex(0);
+  }, []);
+
+  const handleClear = () => {
+    resetSearch();
+    inputRef.current?.focus();
+  };
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -62,14 +77,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   useEffect(() => {
     if (!isOpen) {
-      setQuery("");
-      setDebouncedQuery("");
-      setSiteResults([]);
-      setFoomaticResults([]);
-      setFoomaticError(null);
-      setSelectedIndex(0);
+      resetSearch();
     }
-  }, [isOpen]);
+  }, [isOpen, resetSearch]);
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -198,26 +208,40 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
       <div className="relative flex w-full max-w-[42rem] flex-col overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_30px_60px_rgba(0,0,0,0.25)] dark:border-white/15 dark:bg-neutral-950 dark:shadow-[0_30px_60px_rgba(0,0,0,0.65)]">
         <div className="relative flex items-center gap-3 px-4 py-3">
-          <SearchIcon size={20} className="ml-2 text-muted-foreground dark:text-white/60" />
+          <SearchIcon size={20} className="ml-2 shrink-0 text-muted-foreground dark:text-white/60" />
           <input
+            ref={inputRef}
             autoFocus
             type="text"
             placeholder="OpenPrinting Search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="w-full bg-transparent pr-20 text-base tracking-tight text-foreground caret-blue-500 outline-none selection:bg-blue-500/30 placeholder:text-muted-foreground/60 dark:text-white dark:selection:bg-blue-500/50 dark:selection:text-white dark:placeholder:text-white/30 sm:text-xl"
+            className="w-full min-w-0 bg-transparent pr-2 text-base tracking-tight text-foreground caret-blue-500 outline-none selection:bg-blue-500/30 placeholder:text-muted-foreground/60 dark:text-white dark:selection:bg-blue-500/50 dark:selection:text-white dark:placeholder:text-white/30 sm:text-xl"
             spellCheck={false}
           />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close search"
-            className="absolute right-4 flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground dark:text-white/40 dark:hover:text-white"
-          >
-            <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 dark:border-white/10 dark:bg-white/10">
-              ESC
-            </kbd>
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {query.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear search"
+                title="Clear search"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close search"
+              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground dark:text-white/40 dark:hover:text-white"
+            >
+              <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 dark:border-white/10 dark:bg-white/10">
+                ESC
+              </kbd>
+            </button>
+          </div>
         </div>
 
         <div className="px-4 pb-3">
@@ -253,11 +277,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               );
             })}
           </div>
-          <p className="mt-3 px-1 pb-1 text-sm text-muted-foreground dark:text-white/50">
-            {scope === "site"
-              ? "Searching OpenPrinting..."
-              : "Searching Foomatic database..."}
-          </p>
+          {!query.trim() && (
+            <p className="mt-3 px-1 pb-1 text-sm text-muted-foreground dark:text-white/50">
+              {scope === "site"
+                ? "Searching OpenPrinting..."
+                : "Searching Foomatic database..."}
+            </p>
+          )}
         </div>
 
         {showResultsPane && (
