@@ -1,13 +1,10 @@
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import rehypeHighlight from "rehype-highlight"
-import rehypeSlug from "rehype-slug"
-import rehypeRaw from 'rehype-raw'
 import readingTime from "reading-time"
 import "highlight.js/styles/github-dark.css"
-import bash from "highlight.js/lib/languages/bash"
 import matter from "gray-matter"
 import { Clock } from 'lucide-react';
+import { markdownRehypePlugins } from "@/lib/markdown-sanitize"
 
 interface MarkdownRendererProps {
   content: string,
@@ -49,11 +46,7 @@ export function MarkdownRenderer({ content, showMeta = true, noCard = false }: M
         <div className={`prose prose-neutral dark:prose-invert max-w-none w-full ${noCard ? "text-foreground" : "text-card-foreground"}`}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
-            rehypePlugins={[
-              rehypeRaw,
-              [rehypeHighlight, { languages: { bash }, detect: true, ignoreMissing: true }],
-              rehypeSlug,
-            ]}
+            rehypePlugins={markdownRehypePlugins}
             components={{
               // @ts-expect-error: TypeScript does not recognize the code component props
               code({ inline, className, children, ...props }) {

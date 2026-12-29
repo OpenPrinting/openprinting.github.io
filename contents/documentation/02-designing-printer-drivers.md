@@ -733,7 +733,7 @@ Currently, PAPPL supports only raster printers and that too for very few specifi
 
     This utility is added in [system callback](#systemcallback) after calling [setup function](#setup) in Step 5.
 
-* <h4 id="filtercallback" style="font-weight: bold;"> Define filter callback function</h4>
+* <h4 id="filtercallback" class="md-heading-bold"> Define filter callback function</h4>
 
     The filter callback function converts the whole job's data into a data stream which the printer understands.
 
