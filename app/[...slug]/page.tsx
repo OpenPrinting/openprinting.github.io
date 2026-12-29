@@ -19,6 +19,7 @@ import { getLegacyRedirect, legacyRedirectParams } from "@/lib/legacy-redirects"
 import { siteConfig } from "@/config/site.config";
 import { getSiteUrl } from "@/lib/site";
 import { getSponsorData } from "@/lib/load-sponsors";
+import { formatPostDate } from "@/lib/format-date";
 
 const defaultOgImageUrl = getSiteUrl(siteConfig.brand.defaultOgImagePath);
 
@@ -199,12 +200,7 @@ export default async function PostPage({
 
     let formattedDate = "";
     if (typeof frontmatter.date === "string" && frontmatter.date.trim() !== "") {
-        const parsedDate = new Date(frontmatter.date);
-        formattedDate = parsedDate.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-        });
+        formattedDate = formatPostDate(frontmatter.date);
     }
 
     const readTime =
@@ -330,7 +326,7 @@ export default async function PostPage({
                                                         {post.date && (
                                                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
                                                                 <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
-                                                                {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                                                                {formatPostDate(post.date)}
                                                             </div>
                                                         )}
 
