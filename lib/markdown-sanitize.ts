@@ -21,7 +21,7 @@ const YOUTUBE_EMBED_SRC = /^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/[A
 export const markdownSanitizeSchema: Schema = {
   ...defaultSchema,
   clobberPrefix: "",
-  tagNames: [...(defaultSchema.tagNames ?? []), "iframe"],
+  tagNames: [...(defaultSchema.tagNames ?? []), "abbr", "iframe"],
   attributes: {
     ...defaultSchema.attributes,
     h4: [...(defaultSchema.attributes?.h4 ?? []), ["style", SAFE_STYLE_VALUE]],
