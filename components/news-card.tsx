@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, Calendar, User } from "lucide-react"
 import Image from "next/image"
 import { getImageSrc } from "@/lib/utils"
+import { formatPostDate } from "@/lib/format-date"
 import TeaserImage from "@/components/teaser-image"
 
 export type NewsCardPost = {
@@ -14,15 +15,6 @@ export type NewsCardPost = {
   excerpt: string
   slug: string
   teaserImage?: string
-}
-
-function formatDate(dateString: string) {
-  const date = new Date(dateString)
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  })
 }
 
 export default function NewsCard({ item }: { item: NewsCardPost }) {
@@ -78,7 +70,7 @@ export default function NewsCard({ item }: { item: NewsCardPost }) {
           </span>
           <span className="flex items-center gap-1.5">
             <Calendar className="w-3 h-3" />
-            {formatDate(item.date)}
+            {formatPostDate(item.date)}
           </span>
         </div>
 

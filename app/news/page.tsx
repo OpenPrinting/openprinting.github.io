@@ -8,6 +8,7 @@ import OpenPrintingCard from "@/components/OpenPrintingCard"
 import TeaserImage from "@/components/teaser-image"
 import authors from "@/data/authors"
 import { getAuthorImageSrc, getImageSrc } from "@/lib/utils"
+import { formatPostDate } from "@/lib/format-date"
 import { getTeaserImage } from "@/lib/get-latest-posts"
 import { siteConfig } from "@/config/site.config";
 import readingTime from "reading-time"
@@ -69,17 +70,13 @@ export default async function NewsPage() {
           title: typeof data.title === "string" ? data.title.replace(/\\/g, "") : file.replace(/\.md$/, ""),
           excerpt: typeof data.excerpt === "string" ? data.excerpt : "",
           date,
-          year: date.getFullYear(),
+          year: date.getUTCFullYear(),
           readTime: readTimeText,
           authorKey: authorKeyRaw,
           authorName: authorDef ? authorDef.name : authorKeyRaw,
           authorImage,
           teaserImage: getTeaserImage(data, content),
-          formattedDate: date.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          }),
+          formattedDate: formatPostDate(date),
         }
       })
   )
