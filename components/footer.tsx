@@ -79,7 +79,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {siteConfig.brand.name}. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
-            Built with Next.js
+            Designed and built by {siteConfig.brand.author}
           </p>
         </div>
       </div>

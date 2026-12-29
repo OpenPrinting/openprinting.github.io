@@ -17,6 +17,7 @@ export interface SiteConfig {
   };
   brand: {
     name: string;
+    author: string;
     title: string;
     tagline: string;
     organization: string;
@@ -82,6 +83,7 @@ export const siteConfig: SiteConfig = {
   },
   brand: {
     name: "OpenPrinting",
+    author: "OpenPrinting Team",
     title: "OpenPrinting - OpenPrinting",
     tagline: "Making Printing Just Work!",
     organization: "Linux Foundation",
