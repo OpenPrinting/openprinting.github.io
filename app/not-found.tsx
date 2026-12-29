@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getBasePath } from "@/lib/site";
 
-
 export default function NotFound() {
   const [redirecting, setRedirecting] = useState(false);
 

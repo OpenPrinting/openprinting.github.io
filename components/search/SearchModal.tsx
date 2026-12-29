@@ -253,7 +253,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               );
             })}
           </div>
-          <p className="mt-2 text-xs text-white/45">
+          <p className="mt-3 px-1 pb-1 text-sm text-muted-foreground dark:text-white/50">
             {scope === "site"
               ? "Searching OpenPrinting..."
               : "Searching Foomatic database..."}
@@ -302,7 +302,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       href={result.url}
                       onClick={onClose}
                       className={`group flex items-center gap-3 rounded-xl p-2 transition-colors duration-100 ${
-                        isSelected ? "bg-blue-500" : "hover:bg-blue-500/50"
+                        isSelected ? "bg-blue-500" : "hover:bg-muted dark:hover:bg-blue-500/50"
                       }`}
                       onMouseEnter={() => setSelectedIndex(index)}
                     >
@@ -334,7 +334,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           className={`truncate text-[15px] font-medium ${
                             isSelected
                               ? "text-white"
-                              : "text-foreground group-hover:text-white dark:text-white/90"
+                              : "text-foreground dark:text-white/90"
                           }`}
                         >
                           {result.title}
@@ -343,7 +343,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           className={`truncate text-[13px] ${
                             isSelected
                               ? "text-white/80"
-                              : "text-muted-foreground group-hover:text-white/80 dark:text-white/50"
+                              : "text-muted-foreground dark:text-white/50"
                           }`}
                         >
                           {result.snippet || result.url}
@@ -353,7 +353,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         className={`px-2 text-xs ${
                           isSelected
                             ? "flex items-center text-white/90"
-                            : "hidden items-center text-white/50 group-hover:flex"
+                            : "hidden items-center text-muted-foreground group-hover:flex dark:text-white/50"
                         }`}
                       >
                         <span className="rounded bg-black/20 px-1.5 py-0.5">↵</span>
