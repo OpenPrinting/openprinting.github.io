@@ -150,4 +150,42 @@ describe("MarkdownRenderer sanitization", () => {
     expect(html).not.toContain("inset-0")
     expect(html).not.toContain("evil-class")
   })
+
+  it("preserves safe raw HTML anchor IDs while keeping clobbering and non-anchor IDs prefixed", () => {
+    const html = renderMarkdown(
+      [
+        '<h2 id="introduction">Introduction</h2>',
+        '<h3 id="system_cb()">System Callback</h3>',
+        '<h4 id="filtercallback" class="md-heading-bold">Define filter callback function</h4>',
+        '### Bugs<a id="bugs"></a>',
+        '<div id="support"></div>',
+        '<h2 id="location">Clobber Attempt</h2>',
+        '<div id="__proto__">Proto Attempt</div>',
+        '<p id="custom-p">Paragraph</p>',
+      ].join("\n\n")
+    )
+
+    expect(html).toContain('id="introduction"')
+    expect(html).toContain('id="system_cb()"')
+    expect(html).toContain('id="filtercallback"')
+    expect(html).toContain('id="bugs"')
+    expect(html).toContain('id="support"')
+
+    expect(html).toContain('id="user-content-location"')
+    expect(html).toContain('id="user-content-__proto__"')
+    expect(html).toContain('id="user-content-custom-p"')
+  })
+
+  it("restricts allowed iframe permissions to the explicit YouTube allowlist", () => {
+    const html = renderMarkdown(
+      '<iframe width="560" height="315" src="https://www.youtube.com/embed/X8NoAXgGIP8" title="YouTube video player" allow="accelerometer; autoplay; camera; microphone; geolocation; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
+    )
+
+    expect(html).toContain(
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
+    )
+    expect(html).not.toContain("camera")
+    expect(html).not.toContain("microphone")
+    expect(html).not.toContain("geolocation")
+  })
 })
