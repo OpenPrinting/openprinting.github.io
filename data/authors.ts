@@ -20,6 +20,8 @@ export interface Author {
   github?: string;
   links?: AuthorLink[];
   image?: string;
+  isKeyMaintainer?: boolean;
+  maintainerRole?: string;
 }
 
 
@@ -37,6 +39,8 @@ const authors: Author[] = [
       { label: "Launchpad", href: "https://launchpad.net/~till-kamppeter", kind: "launchpad" },
     ],
     image: "/authors/till-kamppeter.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "OpenPrinting lead, maintainer, and GSoC mentor",
   },
   {
     key: "Mike",
@@ -48,6 +52,26 @@ const authors: Author[] = [
       { label: "Website", href: "https://www.msweet.org/", kind: "website" },
     ],
     image: "/authors/michael-sweet.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "CUPS and PAPPL author, OpenPrinting maintainer",
+  },
+  {
+    key: "Alexander",
+    name: "Alexander Pevzner",
+    role: "OpenPrinting contributor and maintainer (e.g., ipp-usb, sane-airscan)",
+    github: "https://github.com/alexpevzner",
+    image: "/authors/placeholder.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "OpenPrinting contributor and maintainer (e.g., ipp-usb, sane-airscan)",
+  },
+  {
+    key: "Ayush",
+    name: "Ayush Singh",
+    role: "OpenPrinting maintainer and system-config-printer contributor",
+    github: "https://github.com/SinghCod3r",
+    image: "/authors/placeholder.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "OpenPrinting maintainer and system-config-printer contributor",
   },
   {
     key: "Aveek",
@@ -77,6 +101,8 @@ const authors: Author[] = [
     location: "Brno, Czech Republic",
     github: "https://github.com/zdohnal",
     image: "/authors/placeholder.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "OpenPrinting maintainer and Fedora/RHEL printing maintainer",
   },
   {
     key: "CNihelton",
@@ -90,6 +116,8 @@ const authors: Author[] = [
       { label: "Launchpad", href: "https://launchpad.net/~cnihelton", kind: "launchpad" },
     ],
     image: "/authors/cnihelton.jpg",
+    isKeyMaintainer: true,
+    maintainerRole: "OpenPrinting contributor and WSL Printer App maintainer",
   },
   {
     key: "Rudra",
