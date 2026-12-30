@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
-import { getDirectoryGsocYears } from "@/data/ecosystem";
-import { PROJECTS_DIRECTORY } from "@/data/projects-directory";
+import { getDirectoryGsocYears, PROJECTS_DIRECTORY } from "@/data/projects-directory";
 
 export function GsocYearProjects() {
   const gsocYears = [...getDirectoryGsocYears()].sort((a, b) => b - a);

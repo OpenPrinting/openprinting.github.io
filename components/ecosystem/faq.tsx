@@ -1,5 +1,5 @@
 import { HelpCircle, ChevronDown } from "lucide-react";
-import { ECOSYSTEM_FAQS } from "@/data/ecosystem";
+import { ECOSYSTEM_FAQS } from "@/data/faq";
 
 export function EcosystemFaq() {
   return (
