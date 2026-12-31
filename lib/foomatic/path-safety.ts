@@ -1,6 +1,6 @@
 const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/
 
-function decodeIteratively(value: string, maxPasses = 3): string | null {
+function decodeIteratively(value: string, maxPasses = 16): string | null {
   let current = value
   for (let i = 0; i < maxPasses; i++) {
     let decoded: string
@@ -10,11 +10,11 @@ function decodeIteratively(value: string, maxPasses = 3): string | null {
       return null
     }
     if (decoded === current) {
-      return current
+      return current.includes("%") ? null : current
     }
     current = decoded
   }
-  return current
+  return null
 }
 
 /**
