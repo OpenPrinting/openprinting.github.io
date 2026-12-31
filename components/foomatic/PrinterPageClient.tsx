@@ -231,7 +231,7 @@ export default function PrinterPageClient({ printerId }: PrinterPageClientProps)
           </FoomaticCard>
         ) : null}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
           <aside>
             <FoomaticCard className="p-6">
               <div className="flex items-center gap-2">
