@@ -19,12 +19,13 @@ function renderMarkdown(content: string): string {
 }
 
 describe("Markdown sanitization", () => {
-  it("strips script tags and inline event handlers", () => {
+  it("strips script and style tags and inline event handlers", () => {
     const html = renderMarkdown(
       [
         "Hello **world**",
         "",
         '<script>alert("xss")</script>',
+        "<style>body{display:none}</style>",
         '<img src="/logo.png" alt="logo" onerror="alert(1)" />',
         '<div onclick="alert(2)">Click me</div>',
       ].join("\n")
@@ -32,6 +33,8 @@ describe("Markdown sanitization", () => {
 
     expect(html).toContain("<strong>world</strong>")
     expect(html).not.toContain("<script")
+    expect(html).not.toContain("<style")
+    expect(html).not.toContain("display:none")
     expect(html).not.toContain("alert(")
     expect(html).not.toContain("onerror")
     expect(html).not.toContain("onclick")
@@ -54,7 +57,7 @@ describe("Markdown sanitization", () => {
     expect(html).toContain("raw bad link")
   })
 
-  it("strips non-YouTube iframes while preserving YouTube embeds", () => {
+  it("removes non-YouTube iframes completely while preserving YouTube embeds", () => {
     const html = renderMarkdown(
       [
         '<iframe src="https://evil.example/phish" width="560" height="315"></iframe>',
@@ -63,6 +66,7 @@ describe("Markdown sanitization", () => {
     )
 
     expect(html).not.toContain("https://evil.example/phish")
+    expect(html.match(/<iframe/g)?.length).toBe(1)
     expect(html).toContain('src="https://www.youtube.com/embed/X8NoAXgGIP8?si=trfqYNAdAk9uItfx"')
     expect(html).toContain('title="YouTube video player"')
   })
@@ -76,6 +80,8 @@ describe("Markdown sanitization", () => {
         "",
         '<abbr title="Internet Printing Protocol" onclick="alert(1)">IPP</abbr>',
         "",
+        '<a href="https://example.com" rel="nofollow">External</a>',
+        "",
         '<img src="/authors/rudra-singh.jpg" alt="Rudra Pratap Singh" width="56" height="56" style="border-radius:9999px" />',
         "",
         "```bash",
@@ -87,6 +93,7 @@ describe("Markdown sanitization", () => {
     expect(html).toContain('id="heading"')
     expect(html).toContain('id="filtercallback"')
     expect(html).toContain('<abbr title="Internet Printing Protocol">IPP</abbr>')
+    expect(html).toContain('rel="nofollow"')
     expect(html).not.toContain("onclick")
     expect(html).toContain('src="/authors/rudra-singh.jpg"')
     expect(html).toContain('alt="Rudra Pratap Singh"')
