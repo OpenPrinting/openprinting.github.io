@@ -232,7 +232,7 @@ export default function DriverPageClient({ driverId }: DriverPageClientProps) {
           </FoomaticCard>
         ) : null}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
           <aside className="space-y-6">
             <FoomaticCard className="p-6">
               <div className="flex items-center gap-2">
@@ -379,14 +379,16 @@ export default function DriverPageClient({ driverId }: DriverPageClientProps) {
                     >
                       <span className="flex items-center gap-3 min-w-0">
                         <PrinterIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                        <span className="truncate text-sm text-foreground">
-                          <span className="text-muted-foreground">{printer.manufacturer}</span> {printer.model}
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="min-w-0 break-words text-sm text-foreground">
+                            <span className="text-muted-foreground">{printer.manufacturer}</span> {printer.model}
+                          </span>
+                          {printer.recommended ? (
+                            <FoomaticBadge className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                              Recommended
+                            </FoomaticBadge>
+                          ) : null}
                         </span>
-                        {printer.recommended ? (
-                          <FoomaticBadge className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-                            Recommended
-                          </FoomaticBadge>
-                        ) : null}
                       </span>
                       {printer.status ? <FoomaticStatusBadge status={printer.status} /> : null}
                     </Link>
