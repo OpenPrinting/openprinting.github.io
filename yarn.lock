@@ -3846,6 +3846,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-yaml@npm:^4.3.3":
+  version: 4.3.3
+  resolution: "js-yaml@npm:4.3.3"
+  dependencies:
+    argparse: "npm:^2.0.1"
+  bin:
+    js-yaml: bin/js-yaml.js
+  checksum: 10c0/263e4a8fbb922b005e4a5bd171b5695e3fb3e1f689b9cb63cbf07a004289a37ce4dcdd3e5b2a414fbf00d29d2be5734484598dfb4c50235622d71b08b9bc0894
+  languageName: node
+  linkType: hard
+
 "json-buffer@npm:3.0.1":
   version: 3.0.1
   resolution: "json-buffer@npm:3.0.1"
@@ -5369,7 +5380,7 @@ __metadata:
     github-slugger: "npm:^2.0.0"
     gray-matter: "npm:^4.0.3"
     highlight.js: "npm:^11.7.0"
-    js-yaml: "npm:^4.1.1"
+    js-yaml: "npm:^4.3.3"
     lucide-react: "npm:^0.474.0"
     mdast-util-to-string: "npm:^3.1.0"
     minisearch: "npm:^7.2.0"
