@@ -33,7 +33,7 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.7.0",
-    "js-yaml": "^4.1.1",
+    "js-yaml": "^4.3.3",
     "lucide-react": "^0.474.0",
     "mdast-util-to-string": "^3.1.0",
     "minisearch": "^7.2.0",
