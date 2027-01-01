@@ -1,49 +1,7 @@
-import { PROJECTS_DIRECTORY } from "@/data/projects-directory";
-
-export interface KeyMaintainer {
-  name: string;
-  github: string;
-  role: string;
-}
-
 export interface EcosystemFaqItem {
   question: string;
   answer: string;
 }
-
-export const KEY_MAINTAINERS: KeyMaintainer[] = [
-  {
-    name: "Till Kamppeter",
-    github: "tillkamppeter",
-    role: "OpenPrinting lead, maintainer, and GSoC mentor",
-  },
-  {
-    name: "Michael Sweet",
-    github: "michaelrsweet",
-    role: "CUPS and PAPPL author, OpenPrinting maintainer",
-  },
-  {
-    name: "Alexander Pevzner",
-    github: "alexpevzner",
-    role: "OpenPrinting contributor and maintainer (e.g., ipp-usb, sane-airscan)",
-  },
-  {
-    name: "Ayush Singh",
-    github: "SinghCod3r",
-    role: "OpenPrinting maintainer and system-config-printer contributor",
-  },
-  {
-    name: "Zdenek Dohnal",
-    github: "zdohnal",
-    role: "OpenPrinting maintainer and Fedora/RHEL printing maintainer",
-  },
- 
-  {
-    name: "Carlos Nihelton",
-    github: "CarlosNihelton",
-    role: "OpenPrinting contributor and WSL Printer App maintainer",
-  },
-];
 
 export const ECOSYSTEM_FAQS: EcosystemFaqItem[] = [
   {
@@ -92,13 +50,3 @@ export const ECOSYSTEM_FAQS: EcosystemFaqItem[] = [
       "New entries are gathered from GSoC project ideas and final reports, GitHub searches (OpenPrinting, CUPS, PAPPL, CPDB), external upstreams (KDE, GNOME, Mozilla, LibreOffice, Zephyr, COSMIC), and OpenPrinting mailing lists. Before marking an entry as verified, we confirm the project name, contributor/maintainer, canonical repository URL, ownership tier, and current status.",
   },
 ];
-
-export function getDirectoryGsocYears(): number[] {
-  const years = new Set<number>();
-  for (const project of PROJECTS_DIRECTORY) {
-    for (const year of project.gsocYears ?? []) {
-      years.add(year);
-    }
-  }
-  return Array.from(years).sort((a, b) => a - b);
-}

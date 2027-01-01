@@ -1,14 +1,21 @@
 import { siteConfig } from "@/config/site.config"
-import { driverHref, printerHref } from "@/lib/foomatic/routes"
+import { isSafePathSegment } from "@/lib/foomatic/path-safety"
+import { driverHref, normalizeDriverId, normalizePrinterId, printerHref } from "@/lib/foomatic/routes"
 
 export interface LegacyCgiResolution {
   href: string
   external: boolean
 }
 
-function recnumToPrinter(recnum: string): { make: string; id: string } {
-  const id = recnum.replace(/^printer:/, "")
+function recnumToPrinter(recnum: string): { make: string; id: string } | null {
+  const id = normalizePrinterId(recnum.replace(/^printer:/, ""))
+  if (!isSafePathSegment(id)) {
+    return null
+  }
   const make = id.split("-")[0]
+  if (!isSafePathSegment(make)) {
+    return null
+  }
   return { make, id }
 }
 
@@ -23,23 +30,35 @@ export function resolveLegacyCgi(
     case "show_driver":
     case "execution": {
       const driver = params.get("driver")
-      return internal(driver ? driverHref(driver) : "/foomatic/drivers")
+      const normalized = driver ? normalizeDriverId(driver) : null
+      return internal(
+        normalized && isSafePathSegment(normalized)
+          ? driverHref(encodeURIComponent(normalized))
+          : "/foomatic/drivers"
+      )
     }
     case "show_license": {
       const driver = params.get("driver")
-      return internal(driver ? `${driverHref(driver)}#license` : "/foomatic/drivers")
+      const normalized = driver ? normalizeDriverId(driver) : null
+      return internal(
+        normalized && isSafePathSegment(normalized)
+          ? `${driverHref(encodeURIComponent(normalized))}#license`
+          : "/foomatic/drivers"
+      )
     }
     case "show_printer": {
       const recnum = params.get("recnum")
       if (!recnum) return internal("/foomatic/printers")
-      const { make, id } = recnumToPrinter(recnum)
-      return internal(printerHref(id, make))
+      const printer = recnumToPrinter(recnum)
+      if (!printer) return internal("/foomatic/printers")
+      return internal(printerHref(encodeURIComponent(printer.id), encodeURIComponent(printer.make)))
     }
     case "wikish_history": {
       const id = params.get("id")
       if (!id) return internal("/foomatic/printers")
       const printer = recnumToPrinter(id)
-      return internal(printerHref(printer.id, printer.make))
+      if (!printer) return internal("/foomatic/printers")
+      return internal(printerHref(encodeURIComponent(printer.id), encodeURIComponent(printer.make)))
     }
     case "printer_list": {
       const make = params.get("make")
@@ -54,9 +73,10 @@ export function resolveLegacyCgi(
     case "download": {
       const filename = params.get("filename")
       const origin = siteConfig.destinations.legacyPrinters.replace(/\/printers\/?$/, "")
-      return external(
-        filename ? `${origin}/download/files/${filename}` : `${origin}/download/`
-      )
+      if (!filename || !isSafePathSegment(filename)) {
+        return external(`${origin}/download/`)
+      }
+      return external(new URL(`/download/files/${encodeURIComponent(filename)}`, origin).toString())
     }
     default:
       return internal("/foomatic/printers")

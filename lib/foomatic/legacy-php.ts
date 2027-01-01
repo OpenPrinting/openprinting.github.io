@@ -1,4 +1,10 @@
-import { ppdFilePath, ppdViewHref } from "@/lib/foomatic/routes"
+import { isSafePathSegment } from "@/lib/foomatic/path-safety"
+import {
+  normalizeDriverId,
+  normalizePrinterId,
+  ppdFilePath,
+  ppdViewHref,
+} from "@/lib/foomatic/routes"
 
 export interface LegacyResolution {
   internalHref?: string
@@ -18,13 +24,19 @@ export function resolveLegacyPpdMatic(
     return value ?? null
   }
 
-  const driver = get("driver")
-  const printer = get("printer")
+  const rawDriver = get("driver")
+  const rawPrinter = get("printer")
   const wantsPreview = get("show") === "1"
 
   const fallbackHref = "/foomatic/printers"
 
-  if (!driver || !printer) {
+  if (!rawDriver || !rawPrinter) {
+    return { fallbackHref }
+  }
+
+  const driver = normalizeDriverId(rawDriver)
+  const printer = normalizePrinterId(rawPrinter)
+  if (!isSafePathSegment(driver) || !isSafePathSegment(printer)) {
     return { fallbackHref }
   }
 
@@ -32,5 +44,8 @@ export function resolveLegacyPpdMatic(
     return { internalHref: ppdViewHref(printer, driver), fallbackHref }
   }
 
-  return { assetPath: ppdFilePath(printer, driver), fallbackHref }
+  return {
+    assetPath: ppdFilePath(encodeURIComponent(printer), encodeURIComponent(driver)),
+    fallbackHref,
+  }
 }

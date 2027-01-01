@@ -84,6 +84,7 @@ describe("MarkdownRenderer sanitization", () => {
     expect(html).not.toContain("<embed")
     expect(html).not.toContain("<svg")
     expect(html).not.toContain("<style")
+    expect(html).not.toContain("display:none")
     expect(html).not.toMatch(/style\s*=/i)
     expect(html).toContain("<p>text</p>")
   })

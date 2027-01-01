@@ -529,3 +529,13 @@ export const PROJECTS_DIRECTORY: DirectoryProject[] = [
     gsocYears: [2026],
   },
 ];
+
+export function getDirectoryGsocYears(): number[] {
+  const years = new Set<number>();
+  for (const project of PROJECTS_DIRECTORY) {
+    for (const year of project.gsocYears ?? []) {
+      years.add(year);
+    }
+  }
+  return Array.from(years).sort((a, b) => a - b);
+}

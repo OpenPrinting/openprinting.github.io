@@ -53,8 +53,17 @@ export function isTrustedMarkdownIframeSrc(src: string): boolean {
   )
 }
 
+/**
+ * Sanitization schema for OpenPrinting Markdown content.
+ *
+ * Extends GitHub-style `defaultSchema` to strip dangerous HTML (`<script>`,
+ * `<style>`, event handlers, `javascript:` URLs, arbitrary `<iframe>`s) while
+ * preserving legitimate HTML used across OpenPrinting posts and docs (e.g.
+ * `<abbr>`, YouTube embeds, link `rel`, and allowlisted layout classes).
+ */
 export const markdownSanitizeSchema: RehypeSanitizeOptions = {
   ...defaultSchema,
+  strip: [...new Set([...(defaultSchema.strip ?? []), "style"])],
   tagNames: [...(defaultSchema.tagNames ?? []), "abbr", "iframe"],
   attributes: {
     ...defaultSchema.attributes,
