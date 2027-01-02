@@ -218,3 +218,22 @@
   aspect-ratio: 16 / 9;
   height: auto;
 }
+
+.prose .md-hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.prose .md-avatar-inline {
+  border-radius: 9999px;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.6rem 0 0;
+  object-fit: cover;
+}
+
+.prose .md-heading-bold {
+  font-weight: 700;
+}

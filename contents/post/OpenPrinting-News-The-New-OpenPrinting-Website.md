@@ -9,7 +9,7 @@ date: '2026-06-09'
 teaser_image: /rotation_pantone.jpg
 ---
 
-<img src="/rotation_pantone.jpg" alt="The new OpenPrinting website" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(127,127,127,0.2)" />
+<img src="/rotation_pantone.jpg" alt="The new OpenPrinting website" class="md-hero-image" />
 
 We are excited to share that the OpenPrinting website has been **rebuilt from the ground up**. The old Jekyll site has been replaced by a modern, fully static site that is faster, easier to contribute to, and now hosts the printer/driver database lookup directly on the site.
 
@@ -46,27 +46,27 @@ The result is a site that is reproducible (the same input always produces the sa
 This rebuild was a team effort by the OpenPrinting contributor community. Huge thanks to everyone who made it happen — you can also find them on the [This Website's Hall of Fame](/hall-of-fame) page:
 
 <p>
-  <img src="/authors/rudra-singh.jpg" alt="Rudra Pratap Singh" width="56" height="56" style="border-radius:9999px;display:inline-block;vertical-align:middle;margin:0 0.6rem 0 0;object-fit:cover" />
+  <img src="/authors/rudra-singh.jpg" alt="Rudra Pratap Singh" width="56" height="56" class="md-avatar-inline" />
   <strong>Rudra Pratap Singh (<a href="https://github.com/rudra-iitm">@rudra-iitm</a>)</strong><br />as the <strong>core mentor</strong> of this website rebuild, I guided and coordinated the contributors throughout the project. I also worked on the overall UI revamp, the light/dark/system theme toggle, replacing the old comment system with Giscus, the portable static-deployment configuration, hard-refresh internal navigation, the on-site Foomatic printer/driver lookup migration, the sponsors/supporters section, and the Opportunity Open Source page.
 </p>
 
 <p>
-  <img src="/authors/gati-varshney.jpg" alt="Gati Varshney" width="56" height="56" style="border-radius:9999px;display:inline-block;vertical-align:middle;margin:0 0.6rem 0 0;object-fit:cover" />
+  <img src="/authors/gati-varshney.jpg" alt="Gati Varshney" width="56" height="56" class="md-avatar-inline" />
   <strong>Gati Varshney (<a href="https://github.com/gativarshney">@gativarshney</a>)</strong><br />the reusable author component, migrating all of the existing posts from the old Jekyll site into the new setup, the homepage, the build-time client-side search system, automatic redirects for renamed posts, publication dates on articles, author avatars on the news boxes, the light-theme hero banner, and the Google Season of Docs page.
 </p>
 
 <p>
-  <img src="/authors/sam-shubham.jpg" alt="Sam Shubham" width="56" height="56" style="border-radius:9999px;display:inline-block;vertical-align:middle;margin:0 0.6rem 0 0;object-fit:cover" />
+  <img src="/authors/sam-shubham.jpg" alt="Sam Shubham" width="56" height="56" class="md-avatar-inline" />
   <strong>Sam Shubham (<a href="https://github.com/sam-shubham">@sam-shubham</a>)</strong><br />the Google Summer of Code experience (year and project pages), teaser-image support for posts and pages, the production base-path fix for images, and the title-escaping fix for post metadata and the search index.
 </p>
 
 <p>
-  <img src="/authors/harsh-upadhyay.jpg" alt="Harsh Upadhyay" width="56" height="56" style="border-radius:9999px;display:inline-block;vertical-align:middle;margin:0 0.6rem 0 0;object-fit:cover" />
+  <img src="/authors/harsh-upadhyay.jpg" alt="Harsh Upadhyay" width="56" height="56" class="md-avatar-inline" />
   <strong>Harsh Upadhyay (<a href="https://github.com/harshvns">@harshvns</a>)</strong><br />extending the search index to cover documentation, projects and pages.
 </p>
 
 <p>
-  <img src="/authors/ishpreet-singh.jpg" alt="Ishpreet Singh" width="56" height="56" style="border-radius:9999px;display:inline-block;vertical-align:middle;margin:0 0.6rem 0 0;object-fit:cover" />
+  <img src="/authors/ishpreet-singh.jpg" alt="Ishpreet Singh" width="56" height="56" class="md-avatar-inline" />
   <strong>Ishpreet Singh (<a href="https://github.com/ishpreet404">@ishpreet404</a>)</strong><br />fixing missing routes, assets and data inconsistencies, and improving blog navigation.
 </p>
 
