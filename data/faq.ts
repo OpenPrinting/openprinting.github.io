@@ -5,48 +5,23 @@ export interface EcosystemFaqItem {
 
 export const ECOSYSTEM_FAQS: EcosystemFaqItem[] = [
   {
-    question: "Why aren't all OpenPrinting projects under github.com/OpenPrinting?",
+    question: "Why aren't all projects under github.com/OpenPrinting?",
     answer:
-      "Many GSoC projects, language bindings, and prototypes remain in the contributor's own GitHub account, or are developed directly inside partner upstreams like KDE, GNOME, Mozilla, LibreOffice, Zephyr, or COSMIC.",
-  },
-  {
-    question: "Does GSoC participation mean a project is officially owned by OpenPrinting?",
-    answer:
-      "No. GSoC year tags record historical program participation. Repository ownership is tracked separately as Official, Contributor-owned, External upstream, or Shared.",
-  },
-  {
-    question: 'What does "To verify" or TBD mean?',
-    answer:
-      "We never guess repository URLs or ownership. Entries marked To verify or TBD are waiting for maintainer or contributor confirmation of their canonical repository.",
-  },
-  {
-    question: "How do I pick a project and start contributing?",
-    answer:
-      "Start by filtering the directory above by Difficulty (Beginner) and Tech Stack (C, Go, Rust, Python, or Web). Read the project's Documentation link if available, check its Good first issues on GitHub, and introduce yourself in the OpenPrinting Telegram chat or the printing-architecture mailing list before opening a PR.",
+      "Some GSoC projects and tools live in contributor accounts, while desktop integrations are developed directly inside upstream projects like KDE, GNOME, Mozilla, LibreOffice, and COSMIC.",
   },
   {
     question: "What is the difference between CUPS, cups-filters, PAPPL, and CPDB?",
     answer:
-      "CUPS is the core IPP printing server and spooler. libcupsfilters and cups-filters convert documents (PDF, images, PostScript) into raster formats printers understand. PAPPL is the framework for building modern driverless Printer Applications (replacing legacy PPD drivers). CPDB (Common Print Dialog Backends) decouples desktop app print dialogs (GTK, Qt, Mozilla, LibreOffice) from the underlying printing system.",
+      "CUPS is the core IPP printing server. cups-filters converts documents into raster formats. PAPPL is the framework for driverless Printer Applications, and CPDB connects app print dialogs (GTK, Qt, Mozilla, LibreOffice) to printing backends.",
   },
   {
     question: "Do I need a physical printer to contribute?",
     answer:
-      "No. Most OpenPrinting development can be tested without hardware: PAPPL includes a built-in virtual/test printer, go-mfp-test simulates MFPs, fuzzing runs via OSS-Fuzz harnesses, and CPDB/website/documentation work only needs a standard Linux or local dev environment.",
+      "No. PAPPL includes a virtual test printer, go-mfp-test simulates MFPs, and CPDB/website changes only need a standard dev environment.",
   },
   {
-    question: "How do I know which repository to open an issue or PR against?",
+    question: "How do I start contributing or add a project?",
     answer:
-      "Check the project's Ownership badge in the directory: open PRs on OpenPrinting/* for Official projects, on the contributor's repository for Contributor-owned tools, and on the partner upstream (KDE, GNOME, Mozilla, LibreOffice, COSMIC) for External upstream integrations.",
-  },
-  {
-    question: "How can I add or update a project in this directory?",
-    answer:
-      "Open a pull request against OpenPrinting/openprinting.github.io updating data/projects-directory.ts. Verify the repository URL, ownership tier, tech stack, and maintainer details first, and leave any unconfirmed fields as TBD.",
-  },
-  {
-    question: "How are missing projects discovered and verified?",
-    answer:
-      "New entries are gathered from GSoC project ideas and final reports, GitHub searches (OpenPrinting, CUPS, PAPPL, CPDB), external upstreams (KDE, GNOME, Mozilla, LibreOffice, Zephyr, COSMIC), and OpenPrinting mailing lists. Before marking an entry as verified, we confirm the project name, contributor/maintainer, canonical repository URL, ownership tier, and current status.",
+      "Pick a project above, check its open issues, and say hello in the OpenPrinting Telegram chat or mailing list. To update this directory, open a PR modifying data/projects-directory.ts.",
   },
 ];

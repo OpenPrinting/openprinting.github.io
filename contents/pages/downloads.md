@@ -8,43 +8,43 @@ header:
   overlay_image: /assets/images/download.jpeg
 feature_row:
   - image_path: assets/images/ps.png
-    alt: "GSoC 2019 Projects"
+    alt: "PPD Files"
     title: "PPD"
-  #excerpt: "Post Script Printer Description"
+    excerpt: "PostScript Printer Description (PPD) files for configuring legacy PostScript and Foomatic-supported printers."
     url: "http://www.openprinting.org/download/PPD/"
-    btn_label: "Download"
+    btn_label: "Browse PPDs"
     btn_class: "btn--primary"
 
   - image_path: assets/images/filter.png
     alt: "Filters"
     title: "Filters"
-   # excerpt: "The CUPS Filters package contains backends, filters and other software that was once part of the core CUPS distribution but is no longer maintained by Apple Inc."
+    excerpt: "The CUPS Filters packages containing backends, filters, and utilities required for CUPS printing pipelines."
     url: "http://www.openprinting.org/download/cups-filters/"
-    btn_label: "Download"
+    btn_label: "Browse Filters"
     btn_class: "btn--primary"
 
   - image_path: assets/images/files.png
     alt: "Files"
     title: "Files"
-    excerpt: ""
+    excerpt: "Root archive of OpenPrinting software releases, tarballs, documentation, and supporting files."
     url: "http://www.openprinting.org/download/"
-    btn_label: "Download"
+    btn_label: "Browse Archive"
     btn_class: "btn--primary"
 
   - image_path: assets/images/Configuration.png
     alt: "Foomatic"
     title: "Foomatic"
-    excerpt: ""
+    excerpt: "Foomatic database-driven system packages, including foomatic-db, foomatic-db-engine, and foomatic-filters."
     url: "http://www.openprinting.org/download/foomatic/"
-    btn_label: "Download"
+    btn_label: "Browse Foomatic"
     btn_class: "btn--primary"
 
   - image_path: assets/images/jsv.png
     alt: "IJS Drivers"
     title: "IJS Drivers"
-    excerpt: ""
+    excerpt: "Inkjet Server (IJS) protocol reference implementation and legacy driver packages for Ghostscript."
     url: "http://www.openprinting.org/download/ijs/"
-    btn_label: "Download"
+    btn_label: "Browse IJS"
     btn_class: "btn--primary"
 author_profile: false 
 ---

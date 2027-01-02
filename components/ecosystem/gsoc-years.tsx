@@ -22,15 +22,10 @@ export function GsocYearProjects() {
   return (
     <section id="gsoc" className="scroll-mt-24 mt-14 mb-14 space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold mb-1.5 flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-[#03A9F4]" />
-            <span>GSoC Projects by Year</span>
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Google Summer of Code projects linked to the OpenPrinting ecosystem.
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold flex items-center gap-2">
+          <GraduationCap className="w-5 h-5 text-[#03A9F4]" />
+          <span>GSoC Projects by Year</span>
+        </h2>
 
         <div className="flex flex-wrap items-center gap-2">
           {gsocYears.map((year) => {
