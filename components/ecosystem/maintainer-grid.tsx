@@ -92,14 +92,9 @@ function getLinkHoverClass(kind: AuthorLink["kind"]): string {
 export function MaintainerGrid() {
   return (
     <section id="maintainers" className="scroll-mt-24 mt-14 space-y-4">
-      <div>
-        <h2 className="text-2xl font-bold mb-1.5">
-          Key Maintainers &amp; Mentors
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Core maintainers and mentors across the OpenPrinting ecosystem.
-        </p>
-      </div>
+      <h2 className="text-2xl font-bold">
+        Key Maintainers &amp; Mentors
+      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {KEY_MAINTAINERS.map((maintainer) => {

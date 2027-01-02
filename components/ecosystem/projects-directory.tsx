@@ -252,26 +252,12 @@ export function ProjectsDirectory() {
 
   return (
     <section id="directory" className="scroll-mt-24 mt-12 space-y-8">
-      <div>
-        <h2 className="text-2xl font-bold mb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-2xl font-bold">
           Project &amp; Contributor Directory
         </h2>
-        <p className="text-muted-foreground leading-relaxed">
-          OpenPrinting work spans official{" "}
-          <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
-            OpenPrinting/*
-          </code>{" "}
-          repositories, contributor-maintained projects, and external upstream
-          integrations. Historical GSoC participation is noted separately from
-          current repository ownership.
-        </p>
-        <p className="text-sm text-muted-foreground mt-2">
-          Last verified: {DIRECTORY_LAST_VERIFIED} · Maintained manually via
-          pull requests to{" "}
-          <code className="bg-muted px-1 py-0.5 rounded">
-            data/projects-directory.ts
-          </code>
-          .
+        <p className="text-xs text-muted-foreground">
+          Last verified: {DIRECTORY_LAST_VERIFIED}
         </p>
       </div>
 
@@ -352,14 +338,9 @@ export function ProjectsDirectory() {
 
           return (
             <div key={section.key} className="space-y-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">
-                  {section.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {section.subtitle}
-                </p>
-              </div>
+              <h3 className="text-xl font-semibold text-foreground">
+                {section.title}
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {items.map((project) => (
